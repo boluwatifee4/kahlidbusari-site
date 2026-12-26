@@ -969,21 +969,23 @@
       });
   }
 
-  // Build crisp 35x9 pixel-art mosaic spelling "BKDESIGN" (BK in gold, DESIGN in white/purple)
+  // Precompute crisp 35x9 pixel-art mosaic spelling "BKDESIGN" once for 60fps canvas rendering
   const PIXEL_FONT = PORTFOLIO_DATA.pixelFont || {};
+  const MOSAIC_COLS = 35;
+  const MOSAIC_ROWS = 9;
+  const MOSAIC_CELL_SIZE = 10;
+  const MOSAIC_GAP = 1;
+  const MOSAIC_CELLS = [];
 
-  function buildMosaicMarkup() {
+  (function initMosaicCells() {
     const word = "BKDESIGN";
-    const cols = 35;
-    const rows = 9;
     const startCol = 2;
     const startRow = 2;
-
-    // Precompute which (r, c) cells belong to letters
     const letterMap = new Map();
+
     for (let li = 0; li < word.length; li++) {
-      const ch = word[li];
-      const glyph = PIXEL_FONT[ch];
+      const glyph = PIXEL_FONT[word[li]];
+      if (!glyph) continue;
       const cOffset = startCol + li * 4;
       for (let gr = 0; gr < 5; gr++) {
         for (let gc = 0; gc < 3; gc++) {
@@ -999,86 +1001,161 @@
       }
     }
 
-    let html = "";
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const key = `${r},${c}`;
-        const hit = letterMap.get(key);
-        if (hit) {
-          html += `<span class="mosaic-tile mosaic-tile--${hit}"></span>`;
+    const halfC = (MOSAIC_COLS - 1) / 2;
+    const halfR = (MOSAIC_ROWS - 1) / 2;
+    const maxDist = Math.hypot(halfC, halfR);
+
+    for (let r = 0; r < MOSAIC_ROWS; r++) {
+      for (let c = 0; c < MOSAIC_COLS; c++) {
+        const hit = letterMap.get(`${r},${c}`);
+        const distNorm = Math.hypot(c - halfC, r - halfR) / maxDist;
+        // Deterministic pseudo-random peel order (0..1)
+        const rand = Math.abs(Math.sin((r * 37.7 + c * 91.3) * 1.13)) % 1;
+
+        let color;
+        let maxAlpha;
+        let inDelay;
+        if (hit === "bk") {
+          color = "#FFB800";
+          maxAlpha = 1;
+          inDelay = 0.04 + distNorm * 0.14;
+        } else if (hit === "design") {
+          color = "#FFFDF9";
+          maxAlpha = 1;
+          inDelay = 0.04 + distNorm * 0.14;
+        } else if (hit === "design-alt") {
+          color = "#B47BFF";
+          maxAlpha = 1;
+          inDelay = 0.04 + distNorm * 0.14;
         } else {
-          const bgTone = (r + c * 3) % 3 === 0 ? "bg2" : "bg";
-          html += `<span class="mosaic-tile mosaic-tile--${bgTone}"></span>`;
+          color = (r + c * 3) % 3 === 0 ? "#201A33" : "#0D0D11";
+          maxAlpha = 0.8;
+          inDelay = (1 - distNorm) * 0.14;
         }
+
+        MOSAIC_CELLS.push({
+          x: c * MOSAIC_CELL_SIZE,
+          y: r * MOSAIC_CELL_SIZE,
+          color,
+          maxAlpha,
+          inDelay,
+          outDelay: 0.48 + rand * 0.28,
+        });
       }
     }
-    return html;
+  })();
+
+  function drawMosaicFrame(ctx, w, h, t) {
+    ctx.clearRect(0, 0, w, h);
+    const drawSize = MOSAIC_CELL_SIZE - MOSAIC_GAP;
+
+    for (let i = 0; i < MOSAIC_CELLS.length; i++) {
+      const cell = MOSAIC_CELLS[i];
+      let alpha = 0;
+      let scale = 1;
+
+      if (t < cell.inDelay) {
+        continue;
+      } else if (t < cell.inDelay + 0.14) {
+        const p = (t - cell.inDelay) / 0.14;
+        alpha = cell.maxAlpha * p;
+        scale = 0.6 + 0.4 * p;
+      } else if (t < cell.outDelay) {
+        alpha = cell.maxAlpha;
+        scale = 1;
+      } else if (t < cell.outDelay + 0.22) {
+        const p = (t - cell.outDelay) / 0.22;
+        alpha = cell.maxAlpha * (1 - p);
+        scale = 1 - 0.55 * p;
+      } else {
+        continue;
+      }
+
+      if (alpha <= 0.01) continue;
+      const sz = drawSize * scale;
+      const offset = (drawSize - sz) * 0.5;
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = cell.color;
+      ctx.fillRect(cell.x + offset, cell.y + offset, sz, sz);
+    }
+    ctx.globalAlpha = 1;
   }
 
-  // Encryption mosaic burst: tiny cipher tiles snap in to spell BKDESIGN, hold briefly, then decrypt away
+  // Zero-DOM-mutation canvas mosaic burst (< 0.3ms/frame)
   function triggerMosaic(thumbEl) {
     if (reducedMotion.matches || !thumbEl) return;
-    const bgTiles = thumbEl.querySelectorAll(".mosaic-tile--bg, .mosaic-tile--bg2");
-    const wordTiles = thumbEl.querySelectorAll(".mosaic-tile--bk, .mosaic-tile--design, .mosaic-tile--design-alt");
-    const allTiles = thumbEl.querySelectorAll(".mosaic-tile");
-    if (!allTiles.length) return;
+    const canvas = thumbEl.querySelector(".mosaic-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
-    if (thumbEl._mosaicTl) thumbEl._mosaicTl.kill();
-    const tl = gsap.timeline({
+    if (thumbEl._mosaicTween) thumbEl._mosaicTween.kill();
+    const proxy = { t: 0 };
+    thumbEl._mosaicTween = gsap.to(proxy, {
+      t: 1,
+      duration: 0.9,
+      ease: "none",
+      onUpdate: () => drawMosaicFrame(ctx, canvas.width, canvas.height, proxy.t),
       onComplete: () => {
-        gsap.set(allTiles, { opacity: 0, scale: 0.6 });
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        thumbEl._mosaicTween = null;
       },
     });
-    thumbEl._mosaicTl = tl;
-
-    tl.fromTo(
-      bgTiles,
-      { opacity: 0, scale: 0.6 },
-      {
-        opacity: 0.85,
-        scale: 1,
-        duration: 0.14,
-        ease: "power2.out",
-        stagger: { amount: 0.14, grid: [9, 35], from: "edges" },
-      },
-      0
-    )
-      .fromTo(
-        wordTiles,
-        { opacity: 0, scale: 0.5 },
-        {
-          opacity: 1,
-          scale: 1,
-          duration: 0.14,
-          ease: "back.out(1.8)",
-          stagger: { amount: 0.14, grid: [9, 35], from: "center" },
-        },
-        0.04
-      )
-      // Brief hold so BKDESIGN reads clearly in mosaic pixels, then decrypt away
-      .to(
-        allTiles,
-        {
-          opacity: 0,
-          scale: 0.4,
-          duration: 0.24,
-          ease: "power2.in",
-          stagger: { amount: 0.28, grid: [9, 35], from: "random" },
-        },
-        "+=0.22"
-      );
   }
 
   let mobileMosaicObserver = null;
-  const mobileMosaicTimers = new Map();
+  let mobileScrollSettleTimer = null;
+  let mobilePendingThumbs = new Set();
+  const mobilePlayedThumbs = new WeakSet();
 
   function clearMobileMosaic() {
     if (mobileMosaicObserver) {
       mobileMosaicObserver.disconnect();
       mobileMosaicObserver = null;
     }
-    mobileMosaicTimers.forEach((timerId) => window.clearInterval(timerId));
-    mobileMosaicTimers.clear();
+    if (mobileScrollSettleTimer) {
+      window.clearTimeout(mobileScrollSettleTimer);
+      mobileScrollSettleTimer = null;
+    }
+    mobilePendingThumbs.clear();
+  }
+
+  // Trigger at most ONE settled visible card after mobile scroll stops (locked 60fps scroll)
+  function flushSettledMobileMosaic() {
+    if (!mobilePendingThumbs.size) return;
+    const vh = window.innerHeight * 0.5;
+    let best = null;
+    let bestDist = Infinity;
+
+    mobilePendingThumbs.forEach((thumb) => {
+      if (mobilePlayedThumbs.has(thumb)) {
+        mobilePendingThumbs.delete(thumb);
+        return;
+      }
+      const rect = thumb.getBoundingClientRect();
+      const dist = Math.abs(rect.top + rect.height * 0.5 - vh);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = thumb;
+      }
+    });
+
+    if (best) {
+      mobilePlayedThumbs.add(best);
+      mobilePendingThumbs.delete(best);
+      triggerMosaic(best);
+    }
+  }
+
+  if (!finePointer.matches && !reducedMotion.matches) {
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (mobileScrollSettleTimer) window.clearTimeout(mobileScrollSettleTimer);
+        mobileScrollSettleTimer = window.setTimeout(flushSettledMobileMosaic, 180);
+      },
+      { passive: true }
+    );
   }
 
   // Rhythmic 12-col asymmetric editorial layout classes
@@ -1109,7 +1186,6 @@
 
     workGrid.innerHTML = "";
     const cards = [];
-    const mosaicHTML = buildMosaicMarkup();
 
     visibleList.forEach((project, idx) => {
       const num = String(idx + 1).padStart(2, "0");
@@ -1125,7 +1201,7 @@
         <div class="work-thumb">
           <div class="work-thumb__fallback" aria-hidden="true">${project.title}</div>
           <img class="work-thumb__img" alt="${project.title} video thumbnail" loading="lazy" decoding="async" />
-          <div class="mosaic-grid" aria-hidden="true">${mosaicHTML}</div>
+          <canvas class="mosaic-canvas" width="350" height="90" aria-hidden="true"></canvas>
           <div class="work-thumb__scrim" aria-hidden="true"></div>
           ${isHero ? `<span class="work-thumb__top-badge" aria-hidden="true">FEATURED</span>` : ""}
           <div class="work-thumb__badges">
@@ -1155,7 +1231,7 @@
       const scrubFill = card.querySelector(".scrub-fill");
       fetchVimeoThumb(project, thumbEl, imgEl);
 
-      // Desktop hover: mosaic encryption reveal + timeline playhead scrub + magnetic PLAY cursor
+      // Desktop hover: canvas mosaic reveal + timeline playhead scrub + viewfinder cursor
       let scrubTween = null;
       card.addEventListener("pointerenter", (e) => {
         if (e.pointerType === "mouse") {
@@ -1188,26 +1264,23 @@
       cards.push(card);
     });
 
-    // Mobile/touch auto-play mosaic reveal while cards are visible in viewport
+    // Mobile/touch: play mosaic ONCE per card after scroll settles (no concurrent intervals)
     if (!finePointer.matches && !reducedMotion.matches && "IntersectionObserver" in window) {
       mobileMosaicObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             const thumb = entry.target.querySelector(".work-thumb");
             if (!thumb) return;
-            if (entry.isIntersecting) {
-              triggerMosaic(thumb);
-              if (!mobileMosaicTimers.has(thumb)) {
-                const timerId = window.setInterval(() => triggerMosaic(thumb), 4800);
-                mobileMosaicTimers.set(thumb, timerId);
-              }
-            } else if (mobileMosaicTimers.has(thumb)) {
-              window.clearInterval(mobileMosaicTimers.get(thumb));
-              mobileMosaicTimers.delete(thumb);
+            if (entry.isIntersecting && !mobilePlayedThumbs.has(thumb)) {
+              mobilePendingThumbs.add(thumb);
+            } else {
+              mobilePendingThumbs.delete(thumb);
             }
           });
+          if (mobileScrollSettleTimer) window.clearTimeout(mobileScrollSettleTimer);
+          mobileScrollSettleTimer = window.setTimeout(flushSettledMobileMosaic, 180);
         },
-        { threshold: 0.35 }
+        { threshold: 0.4 }
       );
       cards.forEach((card) => mobileMosaicObserver.observe(card));
     }

@@ -986,48 +986,15 @@ html[data-theme="dark"] .filter-tab {
   z-index: 2;
 }
 
-/* Small crisp 35x9 Tetris / encryption mosaic spelling BKDESIGN */
-.mosaic-grid {
+/* Lightweight canvas-backed 35x9 encryption mosaic spelling BKDESIGN */
+.mosaic-canvas {
   position: absolute;
   inset: 0;
-  display: grid;
-  grid-template-columns: repeat(35, 1fr);
-  grid-template-rows: repeat(9, 1fr);
-  gap: 1px;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.mosaic-tile {
-  display: block;
   width: 100%;
   height: 100%;
-  border-radius: 1px;
-  opacity: 0;
-  transform: scale(0.6);
-}
-
-.mosaic-tile--bg {
-  background: rgba(13, 13, 17, 0.76);
-}
-
-.mosaic-tile--bg2 {
-  background: rgba(32, 26, 51, 0.78);
-}
-
-.mosaic-tile--bk {
-  background: #FFB800;
-  box-shadow: 0 0 6px rgba(255, 184, 0, 0.55);
-}
-
-.mosaic-tile--design {
-  background: #FFFDF9;
-  box-shadow: 0 0 5px rgba(139, 61, 255, 0.5);
-}
-
-.mosaic-tile--design-alt {
-  background: #B47BFF;
-  box-shadow: 0 0 5px rgba(180, 123, 255, 0.55);
+  display: block;
+  pointer-events: none;
+  z-index: 2;
 }
 
 .work-thumb__top-badge {
