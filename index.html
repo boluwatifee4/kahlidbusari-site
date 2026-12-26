@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khalid Busari — Motion Designer</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 40'%3E%3Crect width='44' height='40' rx='7' fill='%23090a0C'/%3E%3Cpath d='M6 6 H12 V17 L20 6 H27 L17 19 L27 34 H20 L12 22 V34 H6 Z' fill='%23FFB800'/%3E%3Cpath d='M28 6 H35 C38.5 6 40.5 8 40.5 11.5 C40.5 14 39 16 37 16.5 C39.5 17 41 19 41 22 C41 26 38.5 34 34 34 H28 Z' fill='%23B47BFF'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Space+Grotesk:wght@700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="src/styles/main.css" />
+</head>
+
+<body>
+  <section class="hero-screen">
+  <header class="site-header">
+    <a href="#" class="logo-mark" id="logo-mark" aria-label="Khalid Busari Home">
+      <svg class="kb-svg" viewBox="0 0 58 38" width="46" height="30" overflow="visible" aria-hidden="true">
+        <defs>
+          <linearGradient id="grad-logo-spark" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFE47A" />
+            <stop offset="100%" stop-color="#B47BFF" />
+          </linearGradient>
+        </defs>
+        <!-- Geometric KB monogram (split for artistic morph into "motion") -->
+        <path class="kb-k" d="M2,3 H11 V16.5 L21.5,3 H31.5 L19.2,18.5 L32,35 H21.6 L11,21 V35 H2 Z" fill="#FFFDF9" />
+        <path class="kb-b"
+          d="M34,3 H46.5 C52.2,3 55.6,6 55.6,11 C55.6,14.5 53.8,17.2 50.6,18.2 C54.4,19.2 56.6,22.2 56.6,26.2 C56.6,31.6 52.8,35 46.5,35 H34 Z M42.2,10.2 V15.4 H45.8 C47.6,15.4 48.6,14.4 48.6,12.8 C48.6,11.2 47.6,10.2 45.8,10.2 Z M42.2,22 V27.8 H46.2 C48.2,27.8 49.4,26.7 49.4,24.9 C49.4,23.1 48.2,22 46.2,22 Z"
+          fill="#FFFDF9" fill-rule="evenodd" />
+        <!-- Traveling keyframe diamond spark -->
+        <g transform="translate(29, 19)">
+          <polygon class="kb-spark" points="0,-8 8,0 0,8 -8,0" fill="url(#grad-logo-spark)" stroke="#FFFDF9"
+            stroke-width="1.2" />
+        </g>
+      </svg>
+
+      <!-- Transformed "motion" wordmark emerging from KB on hover -->
+      <span class="logo-motion" aria-hidden="true">
+        <span class="lm lm--gold">m</span><span class="lm lm--purple">o</span><span class="lm">t</span><span
+          class="lm">i</span><span class="lm">o</span><span class="lm">n</span>
+        <svg class="logo-underline-svg" viewBox="0 0 88 10" width="88" height="10" overflow="visible">
+          <defs>
+            <linearGradient id="grad-logo-line" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#B47BFF" />
+              <stop offset="100%" stop-color="#FFB800" />
+            </linearGradient>
+          </defs>
+          <path class="logo-underline" d="M2,6 Q26,1 46,5.5 T86,4" fill="none" stroke="url(#grad-logo-line)"
+            stroke-width="2.4" stroke-linecap="round" />
+        </svg>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="#work">work</a>
+      <a href="#about">about</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </header>
+
+  <main class="stage">
+    <button type="button" class="hero" id="hero"
+      aria-label="Khalid Busari — motion designer interactive hero lockup. Hover, click, or press Enter to toggle wireframe mode."
+      aria-pressed="false">
+      <!-- Subtle ambient motion-design micro-particles -->
+      <div class="ambient-sparks" aria-hidden="true">
+        <span class="ambient-spark ambient-spark--1"></span>
+        <span class="ambient-spark ambient-spark--2">+</span>
+        <span class="ambient-spark ambient-spark--3"></span>
+        <span class="ambient-spark ambient-spark--4">+</span>
+      </div>
+
+      <!-- STATE A: Colorful Illustrated Lockup -->
+      <div class="lockup lockup--color" aria-hidden="true">
+        <div class="word word--motion-color">
+          <!-- 1. Golden Crown M (echoing Khalid's hoodie crown) -->
+          <div class="ltr ltr--m">
+            <svg viewBox="0 0 185 165" overflow="visible">
+              <defs>
+                <linearGradient id="grad-gold-crown" x1="18%" y1="10%" x2="82%" y2="92%">
+                  <stop offset="0%" stop-color="#FFF099" />
+                  <stop offset="30%" stop-color="#FFD029" />
+                  <stop offset="68%" stop-color="#FFB800" />
+                  <stop offset="100%" stop-color="#C97600" />
+                </linearGradient>
+                <linearGradient id="grad-gold-band" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#D98A00" />
+                  <stop offset="50%" stop-color="#FFE47A" />
+                  <stop offset="100%" stop-color="#B86B00" />
+                </linearGradient>
+                <radialGradient id="grad-crown-gem" cx="35%" cy="32%" r="65%">
+                  <stop offset="0%" stop-color="#E4C8FF" />
+                  <stop offset="55%" stop-color="#8B3DFF" />
+                  <stop offset="100%" stop-color="#4B1AA3" />
+                </radialGradient>
+              </defs>
+              <g transform="rotate(-6 92 84)">
+                <!-- Chunky M-shaped metallic crown with white sticker keyline -->
+                <path class="crown-body"
+                  d="M22,126 L12,48 C11,42 18,39 23,44 L56,82 L86,32 C89,26 96,26 99,32 L129,82 L162,44 C167,39 174,42 173,48 L163,126 C161,138 152,144 139,144 H46 C33,144 24,138 22,126 Z"
+                  fill="url(#grad-gold-crown)" stroke="#FFFDF9" stroke-width="3.5" stroke-linejoin="round" />
+                <!-- Subtle inner facets forming the bold M silhouette -->
+                <path d="M28,122 L20,56 L58,96 L92,42 L126,96 L164,56 L156,122 Z" fill="#000" opacity="0.08" />
+                <path d="M58,96 L92,134 L126,96 L92,42 Z" fill="#FFF2A8" opacity="0.18" />
+                <!-- Lower crown band -->
+                <rect x="26" y="118" width="133" height="16" rx="8" fill="url(#grad-gold-band)" stroke="#FFFDF9"
+                  stroke-width="1.8" />
+                <!-- Subtle purple jewel accent in the center band -->
+                <polygon points="92.5,103 101,111 92.5,119 84,111" fill="url(#grad-crown-gem)" stroke="#FFFDF9"
+                  stroke-width="1.8" stroke-linejoin="round" />
+                <!-- Crown tip pearls / orbs -->
+                <circle cx="15" cy="40" r="8" fill="#FFE67A" stroke="#FFFDF9" stroke-width="2.4" />
+                <circle cx="92.5" cy="24" r="9.5" fill="#FFE67A" stroke="#FFFDF9" stroke-width="2.5" />
+                <circle cx="170" cy="40" r="8" fill="#FFE67A" stroke="#FFFDF9" stroke-width="2.4" />
+                <!-- Glossy specular highlights -->
+                <path d="M32,68 L52,90" fill="none" stroke="#FFFDF9" stroke-width="5" stroke-linecap="round"
+                  opacity="0.88" />
+                <path d="M78,56 L88,40" fill="none" stroke="#FFFDF9" stroke-width="5" stroke-linecap="round"
+                  opacity="0.9" />
+                <path d="M150,74 L145,104" fill="none" stroke="#FFFDF9" stroke-width="4.5" stroke-linecap="round"
+                  opacity="0.7" />
+                <circle cx="12" cy="37" r="2.4" fill="#FFFDF9" />
+                <circle cx="89" cy="20.5" r="3" fill="#FFFDF9" />
+                <circle cx="167.5" cy="37" r="2.4" fill="#FFFDF9" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- 2. Royal purple 3-D extruded square O -->
+          <div class="ltr ltr--o-box">
+            <svg viewBox="0 0 132 132" overflow="visible">
+              <defs>
+                <linearGradient id="grad-purple-front" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#A66AFF" />
+                  <stop offset="55%" stop-color="#8B3DFF" />
+                  <stop offset="100%" stop-color="#6E29D9" />
+                </linearGradient>
+                <linearGradient id="grad-purple-side" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#7630E0" />
+                  <stop offset="100%" stop-color="#4A189E" />
+                </linearGradient>
+              </defs>
+              <!-- Right extrusion face -->
+              <polygon points="104,22 126,10 126,114 104,126" fill="url(#grad-purple-side)" />
+              <!-- Top slight extrusion -->
+              <polygon points="6,22 28,10 126,10 104,22" fill="#B47BFF" />
+              <!-- Inner hole extrusion shadow (left & top inner wall) -->
+              <polygon points="36,52 46,46 46,88 36,94" fill="#5E22C2" />
+              <polygon points="36,52 74,52 84,46 46,46" fill="#B47BFF" />
+              <!-- Front face with square hole (evenodd) -->
+              <path d="M6,22 H104 V126 H6 Z M36,52 V94 H74 V52 Z" fill="url(#grad-purple-front)" fill-rule="evenodd" />
+              <!-- Subtle crisp edge shine -->
+              <line x1="6" y1="22" x2="104" y2="22" stroke="#DEC7FF" stroke-width="1.6" />
+            </svg>
+          </div>
+
+          <!-- 3. Amber keyframe-grid T (cells built by JS for independent scatter) -->
+          <div class="ltr ltr--t" id="pixel-t"></div>
+
+          <!-- 4. Motion-design timeline playhead / keyframe I -->
+          <div class="ltr ltr--i">
+            <svg viewBox="0 0 76 196" overflow="visible">
+              <defs>
+                <linearGradient id="grad-keyframe-dot" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFE47A" />
+                  <stop offset="50%" stop-color="#FFB800" />
+                  <stop offset="100%" stop-color="#B47BFF" />
+                </linearGradient>
+              </defs>
+              <!-- Subtle timeline ruler cross-ticks behind playhead -->
+              <g stroke="#FFFDF9" stroke-width="1.4" opacity="0.45" stroke-linecap="round">
+                <line x1="12" y1="74" x2="26" y2="74" />
+                <line x1="50" y1="74" x2="64" y2="74" />
+                <line x1="17" y1="102" x2="26" y2="102" />
+                <line x1="50" y1="102" x2="59" y2="102" />
+                <line x1="12" y1="130" x2="26" y2="130" />
+                <line x1="50" y1="130" x2="64" y2="130" />
+                <line x1="17" y1="158" x2="26" y2="158" />
+                <line x1="50" y1="158" x2="59" y2="158" />
+              </g>
+              <!-- Playhead stem (white-outlined black interior) -->
+              <rect x="30" y="58" width="16" height="118" rx="8" fill="#090a0C" stroke="#FFFDF9" stroke-width="2.4" />
+              <!-- Bottom keyframe ease handle bar -->
+              <line x1="22" y1="178" x2="54" y2="178" stroke="#FFFDF9" stroke-width="2.4" stroke-linecap="round" />
+              <!-- Vertical stem center hairline -->
+              <line x1="38" y1="72" x2="38" y2="162" stroke="#B47BFF" stroke-width="2.2" stroke-linecap="round" />
+              <!-- Little side mini-diamond keyframes -->
+              <polygon points="10,130 14,126 18,130 14,134" fill="#FFB800" stroke="#FFFDF9" stroke-width="1.2" />
+              <polygon points="58,74 62,70 66,74 62,78" fill="#B47BFF" stroke="#FFFDF9" stroke-width="1.2" />
+              <!-- Top diamond keyframe dot (dot of the "i") -->
+              <g transform="translate(38, 30)">
+                <g class="playhead-dot">
+                  <polygon points="0,-20 20,0 0,20 -20,0" fill="url(#grad-keyframe-dot)" stroke="#FFFDF9"
+                    stroke-width="2.6" stroke-linejoin="round" />
+                  <polygon points="0,-9 9,0 0,9 -9,0" fill="#090a0C" stroke="#FFFDF9" stroke-width="1.4"
+                    opacity="0.7" />
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 5. Hooded masked character orb O (stylized cartoon Khalid) + deconstruct wireframe ring -->
+          <div class="ltr ltr--o-face">
+            <svg class="o-wire" viewBox="0 0 144 144" aria-hidden="true">
+              <circle cx="72" cy="72" r="60" fill="none" stroke="#FFFDF9" stroke-width="1.6" stroke-dasharray="5 5" />
+              <rect x="68" y="8" width="8" height="8" fill="#090a0C" stroke="#FFFDF9" stroke-width="1.5" />
+              <rect x="68" y="128" width="8" height="8" fill="#090a0C" stroke="#FFFDF9" stroke-width="1.5" />
+              <rect x="8" y="68" width="8" height="8" fill="#090a0C" stroke="#FFFDF9" stroke-width="1.5" />
+              <rect x="128" y="68" width="8" height="8" fill="#090a0C" stroke="#FFFDF9" stroke-width="1.5" />
+            </svg>
+            <svg class="o-face-svg" viewBox="0 0 144 144" overflow="visible">
+              <defs>
+                <radialGradient id="grad-hoodie-orb" cx="36%" cy="28%" r="74%">
+                  <stop offset="0%" stop-color="#FFE066" />
+                  <stop offset="46%" stop-color="#FFB800" />
+                  <stop offset="86%" stop-color="#D98A00" />
+                  <stop offset="100%" stop-color="#A86000" />
+                </radialGradient>
+                <radialGradient id="grad-purple-rim" cx="50%" cy="50%" r="54%">
+                  <stop offset="76%" stop-color="#B47BFF" stop-opacity="0" />
+                  <stop offset="93%" stop-color="#B47BFF" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#8B3DFF" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="grad-mask" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#292934" />
+                  <stop offset="55%" stop-color="#14141A" />
+                  <stop offset="100%" stop-color="#09090D" />
+                </linearGradient>
+                <clipPath id="clip-hood-opening">
+                  <ellipse cx="72" cy="70" rx="40" ry="44" />
+                </clipPath>
+              </defs>
+              <!-- Soft purple rim glow -->
+              <circle cx="72" cy="72" r="71" fill="url(#grad-purple-rim)" />
+              <!-- Yellow hoodie outer orb -->
+              <circle class="hoodie-ring" cx="72" cy="72" r="65" fill="url(#grad-hoodie-orb)" stroke="#FFFDF9"
+                stroke-width="2.4" />
+              <!-- Subtle hood fold arcs -->
+              <path d="M22,52 C28,30 48,16 72,16 C96,16 116,30 122,52" fill="none" stroke="#FFF0A6" stroke-width="3.2"
+                stroke-linecap="round" opacity="0.72" />
+              <path d="M118,50 C126,68 122,94 106,112" fill="none" stroke="#B47BFF" stroke-width="3.5"
+                stroke-linecap="round" opacity="0.65" />
+              <!-- Inner hood opening shadow + face -->
+              <ellipse cx="72" cy="70" rx="43" ry="47" fill="#9E5B00" opacity="0.55" />
+              <g clip-path="url(#clip-hood-opening)">
+                <!-- Warm dark skin tone -->
+                <rect x="28" y="24" width="88" height="94" fill="#633C29" />
+                <!-- Forehead subtle highlight -->
+                <ellipse cx="78" cy="48" rx="22" ry="14" fill="#7A4C36" opacity="0.65" />
+                <!-- Short dark hair top -->
+                <path d="M28,24 H116 V44 C104,35 88,32 72,33 C54,34 40,39 28,48 Z" fill="#121015" />
+                <!-- Focused eyebrows -->
+                <path d="M46,56 Q56,51 66,55" fill="none" stroke="#181214" stroke-width="3.8" stroke-linecap="round" />
+                <path d="M79,55 Q89,51 99,56" fill="none" stroke="#181214" stroke-width="3.8" stroke-linecap="round" />
+                <!-- Expressive eyes (looking slightly right) -->
+                <g class="khalid-eyes">
+                  <ellipse cx="57" cy="64" rx="7.2" ry="5.6" fill="#FFFDF9" stroke="#181214" stroke-width="1.6" />
+                  <circle cx="59.2" cy="64" r="3" fill="#141016" />
+                  <circle cx="60.4" cy="62.8" r="1.1" fill="#FFFDF9" />
+                  <ellipse cx="88" cy="64" rx="7.2" ry="5.6" fill="#FFFDF9" stroke="#181214" stroke-width="1.6" />
+                  <circle cx="90.2" cy="64" r="3" fill="#141016" />
+                  <circle cx="91.4" cy="62.8" r="1.1" fill="#FFFDF9" />
+                </g>
+                <!-- Sleek black mask -->
+                <path d="M28,74 Q52,70 72,68 Q92,70 116,74 L112,118 H32 Z" fill="url(#grad-mask)" />
+                <!-- Mask center seam & subtle sheen -->
+                <path d="M72,69 Q74,88 71,114" fill="none" stroke="#363646" stroke-width="2" stroke-linecap="round"
+                  opacity="0.7" />
+                <path d="M76,75 Q90,76 98,84" fill="none" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round"
+                  opacity="0.22" />
+              </g>
+              <!-- Crisp inner hood rim -->
+              <ellipse cx="72" cy="70" rx="40.5" ry="44.5" fill="none" stroke="#FFE066" stroke-width="2.6" />
+              <!-- Hoodie drawstrings peeking at the chin -->
+              <path d="M56,113 L53,134" fill="none" stroke="#D98A00" stroke-width="4" stroke-linecap="round" />
+              <path d="M55,113 L52,134" fill="none" stroke="#FFD24D" stroke-width="2" stroke-linecap="round" />
+              <path d="M88,113 L91,134" fill="none" stroke="#D98A00" stroke-width="4" stroke-linecap="round" />
+              <path d="M87,113 L90,134" fill="none" stroke="#FFD24D" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <!-- 6. Electric purple hand-drawn squiggle N -->
+          <div class="ltr ltr--n">
+            <svg viewBox="0 0 132 150" overflow="visible">
+              <path class="squiggle-path"
+                d="M22,126 C18,90 14,48 26,30 C35,16 54,19 60,40 C68,66 64,104 78,124 C90,141 111,134 114,108 C117,82 110,48 100,22"
+                fill="none" stroke="#B47BFF" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Bottom line: lowercase "designer" (split per letter for wipe/exit) -->
+        <div class="word-mask word-mask--lower">
+          <div class="word word--designer" id="designer-lower">
+            <span class="d">d</span><span class="d">e</span><span class="d">s</span><span class="d">i</span><span
+              class="d">g</span><span class="d">n</span><span class="d">e</span><span class="d">r</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATE B: Wireframe / Outline Lockup -->
+      <div class="lockup lockup--outline" aria-hidden="true">
+        <!-- Decorative vector-editor glyphs (anchor dots + pen nib) -->
+        <div class="editor-glyphs">
+          <svg class="glyph glyph--pen" viewBox="0 0 28 28">
+            <path d="M14,2 L24,18 L18,22 L14,26 L10,22 L4,18 Z" fill="#090a0C" stroke="#FFFDF9" stroke-width="1.6" />
+            <circle cx="14" cy="14" r="2.2" fill="#FFFDF9" />
+            <line x1="14" y1="2" x2="14" y2="11.5" stroke="#FFFDF9" stroke-width="1.4" />
+          </svg>
+          <span class="anchor-dot anchor-dot--1"></span>
+          <span class="anchor-dot anchor-dot--2"></span>
+          <span class="anchor-dot anchor-dot--3"></span>
+        </div>
+
+        <!-- Top line: large hollow white-outlined uppercase MOTION -->
+        <div class="word word--motion-outline">
+          <!-- M -->
+          <svg class="ol ol--m" viewBox="0 0 112 110">
+            <path d="M6,104 V6 H29 L56,56 L83,6 H106 V104 H85 V43 L62,88 H50 L27,43 V104 Z" fill="none" stroke="#FFFDF9"
+              stroke-width="2" stroke-linejoin="round" />
+          </svg>
+          <!-- O -->
+          <svg class="ol ol--o1" viewBox="0 0 108 110">
+            <path
+              d="M54,6 C83,6 102,26 102,55 C102,84 83,104 54,104 C25,104 6,84 6,55 C6,26 25,6 54,6 Z M54,26 C37,26 27,38 27,55 C27,72 37,84 54,84 C71,84 81,72 81,55 C81,38 71,26 54,26 Z"
+              fill="none" stroke="#FFFDF9" stroke-width="2" fill-rule="evenodd" />
+          </svg>
+          <!-- T -->
+          <svg class="ol ol--t" viewBox="0 0 92 110">
+            <path d="M4,6 H88 V26 H57 V104 H35 V26 H4 Z" fill="none" stroke="#FFFDF9" stroke-width="2"
+              stroke-linejoin="round" />
+          </svg>
+          <!-- I -->
+          <svg class="ol ol--i" viewBox="0 0 34 110">
+            <rect x="6" y="6" width="22" height="98" fill="none" stroke="#FFFDF9" stroke-width="2" />
+          </svg>
+          <!-- O -->
+          <svg class="ol ol--o2" viewBox="0 0 108 110">
+            <path
+              d="M54,6 C83,6 102,26 102,55 C102,84 83,104 54,104 C25,104 6,84 6,55 C6,26 25,6 54,6 Z M54,26 C37,26 27,38 27,55 C27,72 37,84 54,84 C71,84 81,72 81,55 C81,38 71,26 54,26 Z"
+              fill="none" stroke="#FFFDF9" stroke-width="2" fill-rule="evenodd" />
+          </svg>
+          <!-- N -->
+          <svg class="ol ol--n" viewBox="0 0 96 110">
+            <path d="M6,104 V6 H29 L69,68 V6 H90 V104 H67 L27,42 V104 Z" fill="none" stroke="#FFFDF9" stroke-width="2"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <!-- Bottom line: heavy uppercase "DESIGNER" + violet selection box + cursor -->
+        <div class="caps-wrap">
+          <div class="word-mask word-mask--caps">
+            <div class="word word--designer-caps" id="designer-caps">
+              <span class="dc">D</span><span class="dc">E</span><span class="dc">S</span><span class="dc">I</span><span
+                class="dc">G</span><span class="dc">N</span><span class="dc">E</span><span class="dc">R</span>
+            </div>
+          </div>
+
+          <div class="selbox" id="selbox">
+            <span class="handle handle--tl"></span>
+            <span class="handle handle--tm"></span>
+            <span class="handle handle--tr"></span>
+            <span class="handle handle--ml"></span>
+            <span class="handle handle--mr"></span>
+            <span class="handle handle--bl"></span>
+            <span class="handle handle--bm"></span>
+            <span class="handle handle--br"></span>
+            <!-- Design-tool vector cursor arrow -->
+            <svg class="selbox-cursor" viewBox="0 0 24 28" aria-hidden="true">
+              <path d="M2,2 L2,22 L7.5,17 L11.5,25 L14.8,23.4 L10.8,15.5 L18,15.5 Z" fill="#FFFDF9" stroke="#090a0C"
+                stroke-width="1.6" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </button>
+  </main>
+
+  <footer class="stripe-repeater" id="stripe-repeater"
+    aria-label="Khalid Busari motion designer links and kinetic text repeater">
+    <div class="stripe-row stripe-row--1">
+      <div class="stripe-track">
+        <div class="stripe-track__group">
+          <span>KHALID BUSARI</span><span class="sr-sep">◆</span><span>MOTION DESIGNER</span><span
+            class="sr-sep">◆</span>
+          <a class="sr-link" href="https://www.linkedin.com/in/khalid-busari-535777243/" target="_blank"
+            rel="noopener noreferrer">LINKEDIN</a><span class="sr-sep">◆</span>
+          <a class="sr-link" href="https://vimeo.com/khalidbusari" target="_blank"
+            rel="noopener noreferrer">VIMEO</a><span class="sr-sep">◆</span>
+          <a class="sr-link" href="https://x.com/BusariKhalid" target="_blank" rel="noopener noreferrer">X</a><span
+            class="sr-sep">◆</span>
+          <a class="sr-link" href="https://www.behance.net/khalidbusari" target="_blank"
+            rel="noopener noreferrer">BEHANCE</a><span class="sr-sep">◆</span>
+          <span>KHALID BUSARI</span><span class="sr-sep">◆</span><span>MOTION DESIGNER</span><span
+            class="sr-sep">◆</span>
+          <a class="sr-link" href="https://www.linkedin.com/in/khalid-busari-535777243/" target="_blank"
+            rel="noopener noreferrer" tabindex="-1">LINKEDIN</a><span class="sr-sep">◆</span>
+          <a class="sr-link" href="https://vimeo.com/khalidbusari" target="_blank" rel="noopener noreferrer"
+            tabindex="-1">VIMEO</a><span class="sr-sep">◆</span>
+          <a class="sr-link" href="https://x.com/BusariKhalid" target="_blank" rel="noopener noreferrer"
+            tabindex="-1">X</a><span class="sr-sep">◆</span>
+          <a class="sr-link" href="https://www.behance.net/khalidbusari" target="_blank" rel="noopener noreferrer"
+            tabindex="-1">BEHANCE</a><span class="sr-sep">◆</span>
+        </div>
+        <div class="stripe-track__group" aria-hidden="true">
+          <span>KHALID BUSARI</span><span class="sr-sep">◆</span><span>MOTION DESIGNER</span><span
+            class="sr-sep">◆</span>
+          <a class="sr-link" href="https://www.linkedin.com/in/khalid-busari-535777243/" target="_blank"
+            rel="noopener noreferrer" tabindex="-1">LINKEDIN</a><span class="sr-sep">◆</span>
+          <a class="sr-link" href="https://vimeo.com/khalidbusari" target="_blank" rel="noopener noreferrer"
+            tabindex="-1">VIMEO</a><span class="sr-sep">◆</span>
+          <a class="sr-link" href="https://x.com/BusariKhalid" target="_blank" rel="noopener noreferrer"
+            tabindex="-1">X</a><span class="sr-sep">◆</span>
+          <a class="sr-link" href="https://www.behance.net/khalidbusari" target="_blank" rel="noopener noreferrer"
+            tabindex="-1">BEHANCE</a><span class="sr-sep">◆</span>
+          <span>KHALID BUSARI</span><span class="sr-sep">◆</span><span>MOTION DESIGNER</span><span
+            class="sr-sep">◆</span>
+          <a class="sr-link" href="https://www.linkedin.com/in/khalid-busari-535777243/" target="_blank"
+            rel="noopener noreferrer" tabindex="-1">LINKEDIN</a><span class="sr-sep">◆</span>
+          <a class="sr-link" href="https://vimeo.com/khalidbusari" target="_blank" rel="noopener noreferrer"
+            tabindex="-1">VIMEO</a><span class="sr-sep">◆</span>
+          <a class="sr-link" href="https://x.com/BusariKhalid" target="_blank" rel="noopener noreferrer"
+            tabindex="-1">X</a><span class="sr-sep">◆</span>
+          <a class="sr-link" href="https://www.behance.net/khalidbusari" target="_blank" rel="noopener noreferrer"
+            tabindex="-1">BEHANCE</a><span class="sr-sep">◆</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stripe-row stripe-row--2">
+      <div class="stripe-track">
+        <div class="stripe-track__group">
+          <span>KHALID BUSARI</span><span class="sr-sep sr-purple">◆</span>
+          <span class="sr-gold">MOTION DESIGNER</span><span class="sr-sep sr-purple">◆</span>
+          <a class="sr-link sr-purple" href="https://www.linkedin.com/in/khalid-busari-535777243/" target="_blank"
+            rel="noopener noreferrer">LINKEDIN</a><span class="sr-sep sr-gold">◆</span>
+          <a class="sr-link sr-gold" href="https://vimeo.com/khalidbusari" target="_blank"
+            rel="noopener noreferrer">VIMEO</a><span class="sr-sep sr-purple">◆</span>
+          <a class="sr-link" href="https://x.com/BusariKhalid" target="_blank" rel="noopener noreferrer">X</a><span
+            class="sr-sep sr-gold">◆</span>
+          <a class="sr-link sr-purple" href="https://www.behance.net/khalidbusari" target="_blank"
+            rel="noopener noreferrer">BEHANCE</a><span class="sr-sep sr-gold">◆</span>
+          <span>KHALID BUSARI</span><span class="sr-sep sr-purple">◆</span>
+          <span class="sr-gold">MOTION DESIGNER</span><span class="sr-sep sr-purple">◆</span>
+          <a class="sr-link sr-purple" href="https://www.linkedin.com/in/khalid-busari-535777243/" target="_blank"
+            rel="noopener noreferrer" tabindex="-1">LINKEDIN</a><span class="sr-sep sr-gold">◆</span>
+          <a class="sr-link sr-gold" href="https://vimeo.com/khalidbusari" target="_blank" rel="noopener noreferrer"
+            tabindex="-1">VIMEO</a><span class="sr-sep sr-purple">◆</span>
+          <a class="sr-link" href="https://x.com/BusariKhalid" target="_blank" rel="noopener noreferrer"
+            tabindex="-1">X</a><span class="sr-sep sr-gold">◆</span>
+          <a class="sr-link sr-purple" href="https://www.behance.net/khalidbusari" target="_blank"
+            rel="noopener noreferrer" tabindex="-1">BEHANCE</a><span class="sr-sep sr-gold">◆</span>
+        </div>
+        <div class="stripe-track__group" aria-hidden="true">
+          <span>KHALID BUSARI</span><span class="sr-sep sr-purple">◆</span>
+          <span class="sr-gold">MOTION DESIGNER</span><span class="sr-sep sr-purple">◆</span>
+          <a class="sr-link sr-purple" href="https://www.linkedin.com/in/khalid-busari-535777243/" target="_blank"
+            rel="noopener noreferrer" tabindex="-1">LINKEDIN</a><span class="sr-sep sr-gold">◆</span>
+          <a class="sr-link sr-gold" href="https://vimeo.com/khalidbusari" target="_blank" rel="noopener noreferrer"
+            tabindex="-1">VIMEO</a><span class="sr-sep sr-purple">◆</span>
+          <a class="sr-link" href="https://x.com/BusariKhalid" target="_blank" rel="noopener noreferrer"
+            tabindex="-1">X</a><span class="sr-sep sr-gold">◆</span>
+          <a class="sr-link sr-purple" href="https://www.behance.net/khalidbusari" target="_blank"
+            rel="noopener noreferrer" tabindex="-1">BEHANCE</a><span class="sr-sep sr-gold">◆</span>
+          <span>KHALID BUSARI</span><span class="sr-sep sr-purple">◆</span>
+          <span class="sr-gold">MOTION DESIGNER</span><span class="sr-sep sr-purple">◆</span>
+          <a class="sr-link sr-purple" href="https://www.linkedin.com/in/khalid-busari-535777243/" target="_blank"
+            rel="noopener noreferrer" tabindex="-1">LINKEDIN</a><span class="sr-sep sr-gold">◆</span>
+          <a class="sr-link sr-gold" href="https://vimeo.com/khalidbusari" target="_blank" rel="noopener noreferrer"
+            tabindex="-1">VIMEO</a><span class="sr-sep sr-purple">◆</span>
+          <a class="sr-link" href="https://x.com/BusariKhalid" target="_blank" rel="noopener noreferrer"
+            tabindex="-1">X</a><span class="sr-sep sr-gold">◆</span>
+          <a class="sr-link sr-purple" href="https://www.behance.net/khalidbusari" target="_blank"
+            rel="noopener noreferrer" tabindex="-1">BEHANCE</a><span class="sr-sep sr-gold">◆</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stripe-row stripe-row--3">
+      <div class="stripe-track">
+        <div class="stripe-track__group">
+          <span>KHALID BUSARI</span><span class="sr-sep">◆</span><span>MOTION DESIGNER</span><span
+            class="sr-sep">◆</span>
+          <a class="sr-link" href="https://www.linkedin.com/in/khalid-busari-535777243/" target="_blank"
+            rel="noopener noreferrer">LINKEDIN</a><span class="sr-sep">◆</span>
+          <a class="sr-link" href="https://vimeo.com/khalidbusari" target="_blank"
+            rel="noopener noreferrer">VIMEO</a><span class="sr-sep">◆</span>
+          <a class="sr-link" href="https://x.com/BusariKhalid" target="_blank" rel="noopener noreferrer">X</a><span
+            class="sr-sep">◆</span>
+          <a class="sr-link" href="https://www.behance.net/khalidbusari" target="_blank"
+            rel="noopener noreferrer">BEHANCE</a><span class="sr-sep">◆</span>
+          <span>KHALID BUSARI</span><span class="sr-sep">◆</span><span>MOTION DESIGNER</span><span
+            class="sr-sep">◆</span>
+          <a class="sr-link" href="https://www.linkedin.com/in/khalid-busari-535777243/" target="_blank"
+            rel="noopener noreferrer" tabindex="-1">LINKEDIN</a><span class="sr-sep">◆</span>
+          <a class="sr-link" href="https://vimeo.com/khalidbusari" target="_blank" rel="noopener noreferrer"
+            tabindex="-1">VIMEO</a><span class="sr-sep">◆</span>
+          <a class="sr-link" href="https://x.com/BusariKhalid" target="_blank" rel="noopener noreferrer"
+            tabindex="-1">X</a><span class="sr-sep">◆</span>
+          <a class="sr-link" href="https://www.behance.net/khalidbusari" target="_blank" rel="noopener noreferrer"
+            tabindex="-1">BEHANCE</a><span class="sr-sep">◆</span>
+        </div>
+        <div class="stripe-track__group" aria-hidden="true">
+          <span>KHALID BUSARI</span><span class="sr-sep">◆</span><span>MOTION DESIGNER</span><span
+            class="sr-sep">◆</span>
+          <a class="sr-link" href="https://www.linkedin.com/in/khalid-busari-535777243/" target="_blank"
+            rel="noopener noreferrer" tabindex="-1">LINKEDIN</a><span class="sr-sep">◆</span>
+          <a class="sr-link" href="https://vimeo.com/khalidbusari" target="_blank" rel="noopener noreferrer"
+            tabindex="-1">VIMEO</a><span class="sr-sep">◆</span>
+          <a class="sr-link" href="https://x.com/BusariKhalid" target="_blank" rel="noopener noreferrer"
+            tabindex="-1">X</a><span class="sr-sep">◆</span>
+          <a class="sr-link" href="https://www.behance.net/khalidbusari" target="_blank" rel="noopener noreferrer"
+            tabindex="-1">BEHANCE</a><span class="sr-sep">◆</span>
+          <span>KHALID BUSARI</span><span class="sr-sep">◆</span><span>MOTION DESIGNER</span><span
+            class="sr-sep">◆</span>
+          <a class="sr-link" href="https://www.linkedin.com/in/khalid-busari-535777243/" target="_blank"
+            rel="noopener noreferrer" tabindex="-1">LINKEDIN</a><span class="sr-sep">◆</span>
+          <a class="sr-link" href="https://vimeo.com/khalidbusari" target="_blank" rel="noopener noreferrer"
+            tabindex="-1">VIMEO</a><span class="sr-sep">◆</span>
+          <a class="sr-link" href="https://x.com/BusariKhalid" target="_blank" rel="noopener noreferrer"
+            tabindex="-1">X</a><span class="sr-sep">◆</span>
+          <a class="sr-link" href="https://www.behance.net/khalidbusari" target="_blank" rel="noopener noreferrer"
+            tabindex="-1">BEHANCE</a><span class="sr-sep">◆</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+  </section>
+
+  <!-- SELECTED WORK SECTION -->
+  <section class="work-section" id="work" aria-labelledby="work-heading">
+    <div class="work-inner">
+      <div class="work-header">
+        <div class="work-title-group">
+          <h2 id="work-heading" class="work-heading">
+            <span class="work-heading__outline">SELECTED</span>
+            <span class="work-heading__solid">WORK<sup class="work-count" id="work-count">15</sup></span>
+          </h2>
+        </div>
+
+        <div class="work-filters" id="work-filters" role="tablist" aria-label="Filter projects by category">
+          <span class="filter-indicator" id="filter-indicator" aria-hidden="true"></span>
+          <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">All <span class="tab-count">15</span></button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="Launch &amp; Brand">Launch &amp; Brand <span class="tab-count">07</span></button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="Explainers">Explainers <span class="tab-count">04</span></button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="Product &amp; UI">Product &amp; UI <span class="tab-count">04</span></button>
+        </div>
+
+        <div class="filter-dial" id="filter-dial" aria-label="Filter projects by category">
+          <button type="button" class="dial-btn" id="dial-prev" aria-label="Previous category">←</button>
+          <div class="dial-screen">
+            <span class="dial-ch" id="dial-ch">CH 01</span>
+            <span class="dial-label-wrap"><span class="dial-label" id="dial-label">All</span></span>
+            <span class="dial-count" id="dial-count">15</span>
+          </div>
+          <button type="button" class="dial-btn" id="dial-next" aria-label="Next category">→</button>
+          <div class="dial-segments" id="dial-segments">
+            <button type="button" class="dial-seg is-active" data-index="0" aria-label="All"></button>
+            <button type="button" class="dial-seg" data-index="1" aria-label="Launch &amp; Brand"></button>
+            <button type="button" class="dial-seg" data-index="2" aria-label="Explainers"></button>
+            <button type="button" class="dial-seg" data-index="3" aria-label="Product &amp; UI"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-grid" id="work-grid"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section class="about-section" id="about" aria-labelledby="about-heading">
+    <div class="about-inner">
+      <!-- 1. Opening Split: Hook + Portrait -->
+      <div class="about-top">
+        <div class="about-intro">
+          <h2 id="about-heading" class="about-heading">
+            <span class="about-heading__outline">ABOUT</span>
+            <span class="about-heading__solid">KHALID</span>
+          </h2>
+          <p class="about-quote">
+            Your product is great. People just don't get it <span class="about-accent"><span class="emoji-swap" data-word="fast" data-emoji="⚡"><span class="es-word">fast</span><span class="es-emoji" aria-hidden="true">⚡</span></span> enough.</span>
+          </p>
+          <p class="about-lead">
+            I'm Khalid (BK), a motion and graphic designer for Web3, SaaS and fintech teams. I make launch <span class="emoji-swap" data-word="videos" data-emoji="🎬"><span class="es-word">videos</span><span class="es-emoji" aria-hidden="true">🎬</span></span>, explainers and brand visuals so people understand your product in seconds and act.
+          </p>
+        </div>
+
+        <div class="about-portrait-wrap">
+          <div class="about-portrait">
+            <img src="assets/khalid.png" alt="Khalid Busari portrait in yellow hoodie with crown" loading="lazy" />
+            <div class="portrait-selbox" aria-hidden="true">
+              <span class="ch ch--tl"></span>
+              <span class="ch ch--tr"></span>
+              <span class="ch ch--bl"></span>
+              <span class="ch ch--br"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Contrast Bento: What I've done vs. What I make -->
+      <div class="about-bento">
+        <article class="bento-card bento-card--light">
+          <h3 class="bento-title">What I've done</h3>
+          <ul class="bento-list bento-list--arrows">
+            <li>Motion and graphics for Web3 projects including <strong>Stratis</strong>, <strong>Mira</strong>, <strong>Rigworkz</strong> and <strong>Angelverse</strong></li>
+            <li>Product animations for SaaS, fintech and Web3 founders, from brief to launch day</li>
+            <li>A personal motion project hit <strong><span class="emoji-swap" data-word="31k+" data-emoji="🔥"><span class="es-word">31k+</span><span class="es-emoji" aria-hidden="true">🔥</span></span> organic reach</strong> on X, and <strong>Google</strong> reached out about my animation</li>
+          </ul>
+        </article>
+
+        <article class="bento-card bento-card--dark">
+          <h3 class="bento-title">What I make</h3>
+          <ul class="bento-list bento-list--dots">
+            <li>Launch &amp; product videos (15–60 s)</li>
+            <li>Explainer videos with voice-over and <span class="emoji-swap" data-word="sound" data-emoji="🔊"><span class="es-word">sound</span><span class="es-emoji" aria-hidden="true">🔊</span></span> design</li>
+            <li>Podcast intros and talking-head edits</li>
+            <li>Graphic design: social graphics, launch and campaign visuals, pitch decks and brand assets that match your videos</li>
+          </ul>
+          <p class="bento-punchline">
+            One designer for your motion and static visuals means one consistent look across your whole launch.
+          </p>
+        </article>
+      </div>
+
+      <!-- 3. How I work: 3-Frame Storyboard Strip -->
+      <div class="about-process">
+        <h3 class="process-heading">How I work</h3>
+        <div class="story-grid">
+          <article class="story-card story-card--1">
+            <div class="story-card__top">
+              <span class="story-num">01</span>
+              <svg class="story-icon" viewBox="0 0 64 36" width="64" height="36" aria-hidden="true">
+                <rect class="sb-frame" x="2" y="4" width="16" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2" />
+                <rect class="sb-frame" x="24" y="4" width="16" height="28" rx="3" fill="none" stroke="#7A28FF" stroke-width="2" />
+                <rect class="sb-frame" x="46" y="4" width="16" height="28" rx="3" fill="none" stroke="#FFB800" stroke-width="2" />
+                <line x1="6" y1="14" x2="14" y2="14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <circle cx="32" cy="18" r="3.5" fill="#7A28FF" />
+                <polygon points="51,13 51,23 58,18" fill="#FFB800" />
+              </svg>
+            </div>
+            <h4 class="story-title">Script and storyboard</h4>
+            <p class="story-desc">we agree on the <span class="emoji-swap" data-word="story" data-emoji="📖"><span class="es-word">story</span><span class="es-emoji" aria-hidden="true">📖</span></span> before anything moves</p>
+          </article>
+
+          <article class="story-card story-card--2">
+            <div class="story-card__top">
+              <span class="story-num">02</span>
+              <svg class="story-icon" viewBox="0 0 64 36" width="64" height="36" aria-hidden="true">
+                <path class="sb-curve" d="M6,28 C18,28 22,8 32,8 C42,8 46,28 58,10" fill="none" stroke="#7A28FF" stroke-width="2.4" stroke-linecap="round" />
+                <polygon class="sb-kf" points="6,24 10,28 6,32 2,28" fill="#FFB800" />
+                <polygon class="sb-kf" points="32,4 36,8 32,12 28,8" fill="#FFB800" />
+                <polygon class="sb-kf" points="58,6 62,10 58,14 54,10" fill="currentColor" />
+              </svg>
+            </div>
+            <h4 class="story-title">Motion, graphics and sound</h4>
+            <p class="story-desc">style frames, then full animation and the static assets to go with it</p>
+          </article>
+
+          <article class="story-card story-card--3">
+            <div class="story-card__top">
+              <span class="story-num">03</span>
+              <svg class="story-icon" viewBox="0 0 64 36" width="64" height="36" aria-hidden="true">
+                <rect class="sb-ratio" x="2" y="10" width="26" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2" />
+                <rect class="sb-ratio" x="33" y="4" width="12" height="28" rx="2.5" fill="none" stroke="#7A28FF" stroke-width="2" />
+                <rect class="sb-ratio" x="50" y="11" width="12" height="14" rx="2.5" fill="none" stroke="#FFB800" stroke-width="2" />
+              </svg>
+            </div>
+            <h4 class="story-title">Delivery</h4>
+            <p class="story-desc">16:9, 9:16 and 1:1 cuts plus social graphics, ready for launch day</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- 4. Full-bleed Architectural Launch CTA Band -->
+      <div class="about-cta" id="contact">
+        <div class="about-cta__inner">
+          <p class="about-cta__text">
+            Launching something soon? DM me <span class="cta-keyword">"<span class="emoji-swap" data-word="launch" data-emoji="🚀"><span class="es-word">launch</span><span class="es-emoji" aria-hidden="true">🚀</span></span>"</span> and I'll <span class="emoji-swap" data-word="sketch" data-emoji="✏️"><span class="es-word">sketch</span><span class="es-emoji" aria-hidden="true">✏️</span></span> a free 3-frame storyboard for your idea.
+          </p>
+          <div class="about-cta__actions">
+            <a class="cta-btn cta-btn--gold" href="https://x.com/BusariKhalid" target="_blank" rel="noopener noreferrer">DM on X ↗</a>
+            <a class="cta-btn cta-btn--outline" href="https://www.linkedin.com/in/khalid-busari-535777243/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURAL FOOTER -->
+  <footer class="site-footer" aria-label="Contact and footer">
+    <div class="site-footer__inner">
+      <div class="footer-mail-wrap">
+        <span class="footer-eyebrow">DROP A LINE</span>
+        <a
+          class="footer-email"
+          id="footer-email"
+          href="mailto:busarikhalid49@gmail.com"
+          aria-label="Email Khalid Busari at busarikhalid49@gmail.com"
+        >busarikhalid49@gmail.com</a>
+        <div class="footer-mail-actions">
+          <button type="button" class="copy-email-btn" id="copy-email-btn">copy email</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-credit">
+          made with <span class="emoji-swap emoji-swap--footer" data-word="love" data-emoji="❤️"><span class="es-word">love</span><span class="es-emoji" aria-hidden="true">❤️</span></span> by <a class="credit-link" href="mailto:boluwatifee4@gmail.com">Bima</a>
+        </p>
+
+        <div class="footer-socials">
+          <a
+            class="social-icon-btn"
+            href="https://www.linkedin.com/in/khalid-busari-535777243/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Khalid Busari on LinkedIn"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a
+            class="social-icon-btn"
+            href="https://x.com/BusariKhalid"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Khalid Busari on X"
+          >
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Kinetic rotating viewfinder reticle play cursor -->
+  <div class="work-cursor" id="work-cursor" aria-hidden="true">
+    <svg class="vc-svg" viewBox="0 0 64 64" width="64" height="64">
+      <!-- Outer rotating dashed reticle + 4 crosshair ticks -->
+      <g class="vc-ring">
+        <circle
+          cx="32"
+          cy="32"
+          r="25"
+          fill="rgba(13, 13, 17, 0.38)"
+          stroke="#FFFDF9"
+          stroke-width="1.6"
+          stroke-dasharray="7 6"
+        />
+        <line x1="32" y1="2" x2="32" y2="10" stroke="#FFB800" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="32" y1="54" x2="32" y2="62" stroke="#FFB800" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="2" y1="32" x2="10" y2="32" stroke="#B47BFF" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="54" y1="32" x2="62" y2="32" stroke="#B47BFF" stroke-width="2.2" stroke-linecap="round" />
+      </g>
+      <!-- Solid golden play triangle -->
+      <polygon
+        points="27,21 27,43 45,32"
+        fill="#FFB800"
+        stroke="#0D0D11"
+        stroke-width="2"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </div>
+
+  <!-- VIDEO LIGHTBOX MODAL -->
+  <div class="video-modal" id="video-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
+    <div class="video-modal__backdrop" data-close-modal></div>
+    <div class="video-modal__dialog">
+      <div class="video-modal__top">
+        <div class="video-modal__meta">
+          <span class="video-modal__counter" id="modal-counter">01 / 15</span>
+          <h3 class="video-modal__title" id="modal-title">Project Title</h3>
+          <p class="video-modal__sub" id="modal-sub">Category · Date · 00:00</p>
+        </div>
+        <div class="video-modal__actions">
+          <a class="modal-ext" id="modal-ext" href="#" target="_blank" rel="noopener noreferrer">Vimeo ↗</a>
+          <button type="button" class="modal-btn" id="modal-prev" aria-label="Previous project">←</button>
+          <button type="button" class="modal-btn" id="modal-next" aria-label="Next project">→</button>
+          <button type="button" class="modal-btn modal-btn--close" id="modal-close" aria-label="Close video player" data-close-modal>×</button>
+        </div>
+      </div>
+      <div class="video-modal__stage" id="modal-stage"></div>
+      <div class="video-modal__dock" aria-label="Video navigation">
+        <button type="button" class="dock-btn" id="dock-prev">← Prev</button>
+        <a class="dock-ext" id="dock-ext" href="#" target="_blank" rel="noopener noreferrer">Vimeo ↗</a>
+        <button type="button" class="dock-btn" id="dock-next">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="src/scripts/data.js"></script>
+  <script src="src/scripts/main.js"></script>
+</body>
+
+</html>
