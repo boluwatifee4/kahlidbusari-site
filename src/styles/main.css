@@ -2049,6 +2049,7 @@ html[data-theme="dark"] .story-desc {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   padding: 15px 28px;
   border-radius: 999px;
   font-family: "Space Grotesk", "Outfit", sans-serif;
@@ -2058,8 +2059,21 @@ html[data-theme="dark"] .story-desc {
   transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
+.cta-btn__icon,
+.cta-btn__arrow {
+  flex-shrink: 0;
+}
+
+.cta-btn__arrow {
+  transition: transform 0.2s ease;
+}
+
 .cta-btn:hover {
   transform: translateY(-2px);
+}
+
+.cta-btn:hover .cta-btn__arrow {
+  transform: translate(2px, -2px);
 }
 
 .cta-btn--gold {
